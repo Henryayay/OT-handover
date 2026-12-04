@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OT 交更" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>OT 放射師交更 Board (離線版)</title>
+    <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Cpath d='M18 22h28v20H18z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 32h12M32 26v12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --rose-text: #9f1239;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --purple-text: #5b21b6;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0f172a;
+      color: #ffffff;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .app-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    .topbar-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+
+    .topbar-btn:active {
+      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Scroll Area */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px calc(88px + var(--safe-bottom));
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .val-dark { color: var(--text); }
+    .val-emerald { color: var(--emerald); }
+    .val-rose { color: var(--rose); }
+    .val-indigo { color: var(--primary); }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Room Card */
+    .rooms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .room-card.has-todo-set { border-left: 4px solid var(--amber); }
+    .room-card.has-todo-shoot { border-left: 4px solid var(--primary); }
+    .room-card.has-todo-remove { border-left: 4px solid var(--purple); }
+
+    .room-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .room-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .room-badge {
+      background: var(--text);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .unit-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    .unit-tag.empty {
+      background: var(--surface-soft);
+      color: var(--text-light);
+      border-color: var(--border);
+    }
+
+    .dup-warn {
+      background: var(--rose-soft);
+      color: var(--rose-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    /* Paired Unit Number Selector */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .unit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .num-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .num-pill.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+
+    .num-pill.used-elsewhere:not(.selected) {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .num-input {
+      width: 64px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Toggle Row (入機 / 入Mon) */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-btn {
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+    }
+
+    .toggle-btn.on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* RIS Box */
+    .ris-box {
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .ris-box.ris-yes {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .ris-box.ris-no {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .ris-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ris-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .ris-opt {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .ris-opt.active-yes {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .ris-opt.active-no {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .ris-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .step-chip {
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+    }
+
+    .step-chip.done-yes {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .step-chip.done-no {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    /* To-Do Segmented Control */
+    .todo-seg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .todo-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      text-align: center;
+    }
+
+    .todo-btn.active-none {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .todo-btn.active-set {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber);
+    }
+
+    .todo-btn.active-shoot {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .todo-btn.active-remove {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    /* Note Input */
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* View 2: To-Do Queue */
+    .queue-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .queue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .queue-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .queue-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .queue-item:last-child { margin-bottom: 0; }
+
+    .queue-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .queue-action-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    /* View 3: Handover Report */
+    .shift-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .shift-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .shift-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shift-pill.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .handover-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .handover-block-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .handover-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .handover-line {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .handover-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .handover-line:first-child { padding-top: 0; }
+
+    .primary-cta {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+
+    .primary-cta:active {
+      transform: scale(0.99);
+      background: var(--teal-dark);
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .secondary-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn.danger {
+      color: var(--rose);
+      border-color: #fecdd3;
+      background: #fff1f2;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 22px);
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(78px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 70;
+      display: none;
+      white-space: nowrap;
+    }
+
+    .toast.show { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-light);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="app-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M9 12h6M12 9v6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="topbar-title">OT 放射師交更 Board</div>
+          <div class="topbar-sub">
+            <span class="offline-dot"></span>
+            <span id="save-status">離線就緒・自動儲存</span>
+          </div>
+        </div>
+      </div>
+      <button id="btn-open-add" type="button" class="topbar-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新增 OT
+      </button>
+    </header>
+
+    <!-- Main Area -->
+    <main class="main-content">
+
+      <!-- ==================== TAB 1: OT BOARD ==================== -->
+      <section id="view-board" class="view active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">已入機</div>
+            <div id="kpi-active" class="kpi-val val-dark">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">有 RIS</div>
+            <div id="kpi-ris" class="kpi-val val-emerald">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">冇 RIS</div>
+            <div id="kpi-noris" class="kpi-val val-rose">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">待辦房</div>
+            <div id="kpi-todo" class="kpi-val val-indigo">0</div>
+          </div>
+        </div>
+
+        <div class="filter-row" id="filter-row">
+          <button type="button" class="filter-chip active" data-filter="all">全部房間</button>
+          <button type="button" class="filter-chip" data-filter="todo">有待辦</button>
+          <button type="button" class="filter-chip" data-filter="active">已入機 / Mon</button>
+          <button type="button" class="filter-chip" data-filter="ris">有 RIS</button>
+          <button type="button" class="filter-chip" data-filter="noris">冇 RIS</button>
+        </div>
+
+        <div id="rooms-list" class="rooms-list"></div>
+      </section>
+
+      <!-- ==================== TAB 2: TO-DO QUEUE ==================== -->
+      <section id="view-todo" class="view">
+        <div class="queue-section">
+          <div class="queue-header">
+            <div class="queue-title" style="color: var(--amber-text);">
+              <span>🔧</span> 要 Set 機
+            </div>
+            <span id="count-set" class="queue-count" style="background: var(--amber-soft); color: var(--amber-text);">0</span>
+          </div>
+          <div id="queue-set"></div>
+        </div>
+
+        <div class="queue-section">
+          <div class="queue-header">
+            <div class="queue-title" style="color: var(--primary-dark);">
+              <span>☢️</span> 要入機照嘢
+            </div>
+            <span id="count-shoot" class="queue-count" style="background: var(--primary-soft); color: var(--primary-dark);">0</span>
+          </div>
+          <div id="queue-shoot"></div>
+        </div>
+
+        <div class="queue-section">
+          <div class="queue-header">
+            <div class="queue-title" style="color: var(--purple-text);">
+              <span>🚪</span> 要走機
+            </div>
+            <span id="count-remove" class="queue-count" style="background: var(--purple-soft); color: var(--purple-text);">0</span>
+          </div>
+          <div id="queue-remove"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: HANDOVER SUMMARY ==================== -->
+      <section id="view-handover" class="view">
+        <div class="shift-bar">
+          <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">交更時段</span>
+          <div class="shift-pills" id="shift-pills">
+            <button type="button" class="shift-pill active" data-shift="早更 (AM)">早更</button>
+            <button type="button" class="shift-pill" data-shift="中更 (PM)">中更</button>
+            <button type="button" class="shift-pill" data-shift="夜更 (N)">夜更</button>
+          </div>
+        </div>
+
+        <div class="handover-card">
+          <div class="handover-block-title">一、現時運作情況（機＆Mon 同號配對・RIS 狀態）</div>
+          <div id="handover-status" class="handover-box"></div>
+
+          <div class="handover-block-title" style="color: var(--primary-dark);">二、待辦事項（Set 機・照嘢・走機）</div>
+          <div id="handover-todo" class="handover-box" style="margin-bottom: 0;"></div>
+        </div>
+
+        <button id="btn-copy-handover" type="button" class="primary-cta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          一鍵複製交更摘要
+        </button>
+
+        <div class="secondary-row">
+          <button id="btn-load-sample" type="button" class="secondary-btn">載入示範資料</button>
+          <button id="btn-open-reset" type="button" class="secondary-btn danger">清空／開新更</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="主導覽">
+      <button type="button" class="nav-item active" data-tab="board">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>OT 看板</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="todo">
+        <span id="nav-todo-badge" class="nav-badge" style="display:none;">0</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>待辦事項</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="handover">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>交更匯報</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Room Modal -->
+  <div id="modal-add" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 class="modal-title">新增手術室</h3>
+      <div class="form-group">
+        <label class="form-label" for="input-room-name">手術室名稱 / 房號</label>
+        <input id="input-room-name" type="text" class="text-input" placeholder="例如：OT 6、Hybrid OT" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-unit-num">機＆Mon 配對編號（可留空）</label>
+        <input id="input-unit-num" type="text" inputmode="numeric" class="text-input" placeholder="例如：5（代表 5 號機 + 5 號 Mon）" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">該房有冇 RIS？</label>
+        <div class="toggle-grid" style="margin-bottom: 0;">
+          <button type="button" id="modal-ris-yes" class="toggle-btn on">有 RIS (LAN)</button>
+          <button type="button" id="modal-ris-no" class="toggle-btn">冇 RIS (手動)</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-add" class="secondary-btn">取消</button>
+        <button type="button" id="btn-confirm-add" class="primary-cta" style="min-height: 42px; font-size: 14px;">新增</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 class="modal-title">清空並開始新一更？</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 14px;">
+        此操作會清除目前所有手術室紀錄。如仍需保留交更文字，請先複製交更摘要。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-reset" class="secondary-btn">取消</button>
+        <button type="button" id="btn-confirm-reset" class="secondary-btn danger">確認清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'ot_radiographer_handover_v2';
+    const QUICK_UNITS = ['1', '2', '3', '4', '5', '6'];
+
+    function getDefaultRooms() {
+      return [
+        {
+          id: 1,
+          name: 'OT 1',
+          unitNo: '1',
+          hasMachine: true,
+          hasMon: true,
+          hasRIS: true,
+          risLan: true,
+          risWorklist: true,
+          risSent: false,
+          noRisLabel: false,
+          noRisPrint: false,
+          todo: 'shoot',
+          note: '骨科 Case，預計 11:00 Call 照'
+        },
+        {
+          id: 2,
+          name: 'OT 2',
+          unitNo: '2',
+          hasMachine: true,
+          hasMon: true,
+          hasRIS: false,
+          risLan: false,
+          risWorklist: false,
+          risSent: false,
+          noRisLabel: true,
+          noRisPrint: true,
+          todo: 'remove',
+          note: '已 Print 相，等完房走機'
+        },
+        {
+          id: 3,
+          name: 'OT 4',
+          unitNo: '3',
+          hasMachine: false,
+          hasMon: false,
+          hasRIS: true,
+          risLan: false,
+          risWorklist: false,
+          risSent: false,
+          noRisLabel: false,
+          noRisPrint: false,
+          todo: 'set',
+          note: '下一個 Case 要入 3 號機同 Mon'
+        },
+        {
+          id: 4,
+          name: 'OT 5',
+          unitNo: '4',
+          hasMachine: true,
+          hasMon: false,
+          hasRIS: false,
+          risLan: false,
+          risWorklist: false,
+          risSent: false,
+          noRisLabel: true,
+          noRisPrint: false,
+          todo: 'none',
+          note: '單機運作中'
+        }
+      ];
+    }
+
+    let state = {
+      rooms: getDefaultRooms(),
+      filter: 'all',
+      shift: '早更 (AM)',
+      activeTab: 'board',
+      modalHasRIS: true
+    };
+
+    // Load saved state safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.rooms)) {
+            state.rooms = parsed.rooms;
+            if (parsed.shift) state.shift = parsed.shift;
+          }
+        }
+      } catch (e) {
+        // Fallback to in-memory default
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          rooms: state.rooms,
+          shift: state.shift
+        }));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('save-status').textContent = `離線已儲存・${hh}:${mm}`;
+      } catch (e) {
+        document.getElementById('save-status').textContent = '離線模式（暫存於記憶體）';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Count duplicate unit numbers across active rooms
+    function getUnitUsageMap() {
+      const map = {};
+      state.rooms.forEach(r => {
+        const u = String(r.unitNo || '').trim();
+        if (u) {
+          map[u] = (map[u] || 0) + 1;
+        }
+      });
+      return map;
+    }
+
+    function formatUnitLabel(r) {
+      const u = String(r.unitNo || '').trim();
+      if (!u) return '未配對編號';
+      if (r.hasMachine && r.hasMon) return `${u} 號機＋Mon`;
+      if (r.hasMachine && !r.hasMon) return `${u} 號機（未入 Mon）`;
+      if (!r.hasMachine && r.hasMon) return `${u} 號 Mon（未入機）`;
+      return `預定 ${u} 號機＋Mon`;
+    }
+
+    function formatRisProgress(r) {
+      if (r.hasRIS) {
+        const done = [];
+        if (r.risLan) done.push('已駁LAN');
+        if (r.risWorklist) done.push('已攞Worklist');
+        if (r.risSent) done.push('已Send相');
+        return done.length ? `有RIS（${done.join('・')}）` : '有RIS（待駁LAN/Worklist）';
+      } else {
+        const done = [];
+        if (r.noRisLabel) done.push('已入Label');
+        if (r.noRisPrint) done.push('已Print相');
+        return done.length ? `冇RIS（${done.join('・')}）` : '冇RIS（待入Label/Print相）';
+      }
+    }
+
+    // ==================== RENDER ALL ====================
+    function renderAll() {
+      renderKPIs();
+      renderRooms();
+      renderTodoQueues();
+      renderHandover();
+      saveState();
+    }
+
+    function renderKPIs() {
+      const activeCount = state.rooms.filter(r => r.hasMachine).length;
+      const risCount = state.rooms.filter(r => r.hasMachine && r.hasRIS).length;
+      const noRisCount = state.rooms.filter(r => r.hasMachine && !r.hasRIS).length;
+      const todoCount = state.rooms.filter(r => r.todo !== 'none').length;
+
+      document.getElementById('kpi-active').textContent = activeCount;
+      document.getElementById('kpi-ris').textContent = risCount;
+      document.getElementById('kpi-noris').textContent = noRisCount;
+      document.getElementById('kpi-todo').textContent = todoCount;
+
+      const badge = document.getElementById('nav-todo-badge');
+      if (todoCount > 0) {
+        badge.textContent = todoCount;
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function renderRooms() {
+      const container = document.getElementById('rooms-list');
+      const usageMap = getUnitUsageMap();
+
+      const filtered = state.rooms.filter(r => {
+        if (state.filter === 'todo') return r.todo !== 'none';
+        if (state.filter === 'active') return r.hasMachine || r.hasMon;
+        if (state.filter === 'ris') return r.hasRIS;
+        if (state.filter === 'noris') return !r.hasRIS;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">目前沒有符合篩選條件的手術室。按右上角「+ 新增 OT」加入房間。</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const u = String(r.unitNo || '').trim();
+        const isDup = u && usageMap[u] > 1;
+        const todoClass = r.todo !== 'none' ? `has-todo-${r.todo}` : '';
+        const unitLabel = formatUnitLabel(r);
+
+        const pillsHtml = QUICK_UNITS.map(num => {
+          const isSel = u === num;
+          const usedOther = !isSel && usageMap[num] > 0;
+          return `<button type="button" class="num-pill ${isSel ? 'selected' : ''} ${usedOther ? 'used-elsewhere' : ''}" data-action="set-unit" data-id="${r.id}" data-val="${num}">${num}</button>`;
+        }).join('');
+
+        const risChecklistHtml = r.hasRIS ? `
+          <div class="step-chips">
+            <button type="button" class="step-chip ${r.risLan ? 'done-yes' : ''}" data-action="toggle" data-field="risLan" data-id="${r.id}">${r.risLan ? '✓ ' : ''}駁 LAN 線</button>
+            <button type="button" class="step-chip ${r.risWorklist ? 'done-yes' : ''}" data-action="toggle" data-field="risWorklist" data-id="${r.id}">${r.risWorklist ? '✓ ' : ''}攞 Worklist</button>
+            <button type="button" class="step-chip ${r.risSent ? 'done-yes' : ''}" data-action="toggle" data-field="risSent" data-id="${r.id}">${r.risSent ? '✓ ' : ''}已 Send 相</button>
+          </div>
+        ` : `
+          <div class="step-chips">
+            <button type="button" class="step-chip ${r.noRisLabel ? 'done-no' : ''}" data-action="toggle" data-field="noRisLabel" data-id="${r.id}">${r.noRisLabel ? '✓ ' : ''}入 Label Info</button>
+            <button type="button" class="step-chip ${r.noRisPrint ? 'done-no' : ''}" data-action="toggle" data-field="noRisPrint" data-id="${r.id}">${r.noRisPrint ? '✓ ' : ''}已 Print 相</button>
+          </div>
+        `;
+
+        return `
+          <article class="room-card ${todoClass}">
+            <div class="room-header">
+              <div class="room-title-wrap">
+                <span class="room-badge">${escapeHtml(r.name)}</span>
+                <span class="unit-tag ${u ? '' : 'empty'}">${escapeHtml(unitLabel)}</span>
+                ${isDup ? '<span class="dup-warn">編號重複</span>' : ''}
+              </div>
+              <button type="button" class="icon-btn" data-action="delete" data-id="${r.id}" aria-label="移除房間">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="section-label">
+              <span>機 ＆ Mon 配對編號（同號配對）</span>
+              <span>${u ? `#${escapeHtml(u)}` : '未指定'}</span>
+            </div>
+            <div class="unit-row">
+              ${pillsHtml}
+              <input type="text" inputmode="numeric" class="num-input" data-action="input-unit" data-id="${r.id}" value="${escapeHtml(r.unitNo)}" placeholder="其他#" aria-label="自訂編號" />
+            </div>
+
+            <div class="toggle-grid">
+              <button type="button" class="toggle-btn ${r.hasMachine ? 'on' : ''}" data-action="toggle" data-field="hasMachine" data-id="${r.id}">
+                ${r.hasMachine ? '✓ 已入機' : '未入機'}
+              </button>
+              <button type="button" class="toggle-btn ${r.hasMon ? 'on' : ''}" data-action="toggle" data-field="hasMon" data-id="${r.id}">
+                ${r.hasMon ? '✓ 已入 Mon' : '未入 Mon'}
+              </button>
+            </div>
+
+            <div class="ris-box ${r.hasRIS ? 'ris-yes' : 'ris-no'}">
+              <div class="ris-top">
+                <div class="ris-switch">
+                  <button type="button" class="ris-opt ${r.hasRIS ? 'active-yes' : ''}" data-action="set-ris" data-val="true" data-id="${r.id}">有 RIS</button>
+                  <button type="button" class="ris-opt ${!r.hasRIS ? 'active-no' : ''}" data-action="set-ris" data-val="false" data-id="${r.id}">冇 RIS</button>
+                </div>
+                <span class="ris-hint">${r.hasRIS ? 'LAN 連線模式' : '離線手動模式'}</span>
+              </div>
+              ${risChecklistHtml}
+            </div>
+
+            <div class="section-label"><span>待辦事項</span></div>
+            <div class="todo-seg">
+              <button type="button" class="todo-btn ${r.todo === 'none' ? 'active-none' : ''}" data-action="set-todo" data-val="none" data-id="${r.id}">無待辦</button>
+              <button type="button" class="todo-btn ${r.todo === 'set' ? 'active-set' : ''}" data-action="set-todo" data-val="set" data-id="${r.id}">要 Set 機</button>
+              <button type="button" class="todo-btn ${r.todo === 'shoot' ? 'active-shoot' : ''}" data-action="set-todo" data-val="shoot" data-id="${r.id}">要入機照嘢</button>
+              <button type="button" class="todo-btn ${r.todo === 'remove' ? 'active-remove' : ''}" data-action="set-todo" data-val="remove" data-id="${r.id}">要走機</button>
+            </div>
+
+            <input type="text" class="note-input" data-action="input-note" data-id="${r.id}" value="${escapeHtml(r.note)}" placeholder="備註（例如：幾點 Call、特別要求）" />
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTodoQueues() {
+      const groups = [
+        { key: 'set', elId: 'queue-set', countId: 'count-set', btnText: '已 Set 機 → 待照嘢', nextTodo: 'shoot', btnBg: 'var(--amber-soft)', btnColor: 'var(--amber-text)' },
+        { key: 'shoot', elId: 'queue-shoot', countId: 'count-shoot', btnText: '照完 → 待走機', nextTodo: 'remove', btnBg: 'var(--primary-soft)', btnColor: 'var(--primary-dark)' },
+        { key: 'remove', elId: 'queue-remove', countId: 'count-remove', btnText: '已走機歸位', nextTodo: 'done-remove', btnBg: 'var(--purple-soft)', btnColor: 'var(--purple-text)' }
+      ];
+
+      groups.forEach(g => {
+        const items = state.rooms.filter(r => r.todo === g.key);
+        document.getElementById(g.countId).textContent = items.length;
+        const box = document.getElementById(g.elId);
+
+        if (items.length === 0) {
+          box.innerHTML = '<div style="font-size:12px; color:var(--text-light); padding:6px 2px;">暫無待辦房間</div>';
+          return;
+        }
+
+        box.innerHTML = items.map(r => `
+          <div class="queue-item">
+            <div style="min-width:0;">
+              <div style="font-weight:800; font-size:14px;">${escapeHtml(r.name)} <span style="font-weight:600; color:var(--primary-dark); font-size:12px;">${escapeHtml(formatUnitLabel(r))}</span></div>
+              <div class="queue-meta">${escapeHtml(formatRisProgress(r))}${r.note ? '・' + escapeHtml(r.note) : ''}</div>
+            </div>
+            <button type="button" class="queue-action-btn" style="background:${g.btnBg}; color:${g.btnColor};" data-action="advance-todo" data-id="${r.id}" data-next="${g.nextTodo}">
+              ${g.btnText}
+            </button>
+          </div>
+        `).join('');
+      });
+    }
+
+    function buildHandoverText() {
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const activeRooms = state.rooms.filter(r => r.hasMachine || r.hasMon);
+      const statusLines = activeRooms.length
+        ? activeRooms.map(r => {
+            const notePart = r.note ? `（備註：${r.note}）` : '';
+            return `• ${r.name}：${formatUnitLabel(r)}｜${formatRisProgress(r)}${notePart}`;
+          })
+        : ['• 目前沒有已入機或已入 Mon 的手術室'];
+
+      const setList = state.rooms.filter(r => r.todo === 'set').map(r => r.unitNo ? `${r.name}(#${r.unitNo})` : r.name);
+      const shootList = state.rooms.filter(r => r.todo === 'shoot').map(r => r.unitNo ? `${r.name}(#${r.unitNo})` : r.name);
+      const removeList = state.rooms.filter(r => r.todo === 'remove').map(r => r.unitNo ? `${r.name}(#${r.unitNo})` : r.name);
+
+      const todoLines = [];
+      if (setList.length) todoLines.push(`• 要 Set 機：${setList.join('、')}`);
+      if (shootList.length) todoLines.push(`• 要入機照嘢：${shootList.join('、')}`);
+      if (removeList.length) todoLines.push(`• 要走機：${removeList.join('、')}`);
+      if (!todoLines.length) todoLines.push('• 目前無待辦事項');
+
+      return `【OT 放射師交更｜${state.shift}｜${dateStr}】\n\n一、現時運作情況：\n${statusLines.join('\n')}\n\n二、待辦事項：\n${todoLines.join('\n')}`;
+    }
+
+    function renderHandover() {
+      const statusEl = document.getElementById('handover-status');
+      const todoEl = document.getElementById('handover-todo');
+
+      const activeRooms = state.rooms.filter(r => r.hasMachine || r.hasMon);
+      if (activeRooms.length === 0) {
+        statusEl.innerHTML = '<div style="color:var(--text-light);">目前沒有已入機或已入 Mon 的手術室。</div>';
+      } else {
+        statusEl.innerHTML = activeRooms.map(r => `
+          <div class="handover-line">
+            <strong>${escapeHtml(r.name)}</strong>：${escapeHtml(formatUnitLabel(r))}｜${escapeHtml(formatRisProgress(r))}${r.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">備註：${escapeHtml(r.note)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      const setList = state.rooms.filter(r => r.todo === 'set').map(r => r.unitNo ? `${r.name} (#${r.unitNo})` : r.name);
+      const shootList = state.rooms.filter(r => r.todo === 'shoot').map(r => r.unitNo ? `${r.name} (#${r.unitNo})` : r.name);
+      const removeList = state.rooms.filter(r => r.todo === 'remove').map(r => r.unitNo ? `${r.name} (#${r.unitNo})` : r.name);
+
+      const parts = [];
+      if (setList.length) parts.push(`<div class="handover-line"><strong style="color:var(--amber-text);">🔧 要 Set 機：</strong>${escapeHtml(setList.join('、'))}</div>`);
+      if (shootList.length) parts.push(`<div class="handover-line"><strong style="color:var(--primary-dark);">☢️ 要入機照嘢：</strong>${escapeHtml(shootList.join('、'))}</div>`);
+      if (removeList.length) parts.push(`<div class="handover-line"><strong style="color:var(--purple-text);">🚪 要走機：</strong>${escapeHtml(removeList.join('、'))}</div>`);
+
+      todoEl.innerHTML = parts.length ? parts.join('') : '<div style="color:var(--text-light);">目前沒有待辦事項。</div>';
+
+      document.querySelectorAll('#shift-pills .shift-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shift === state.shift);
+      });
+    }
+
+    // ==================== EVENT DELEGATION ====================
+    document.getElementById('rooms-list').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const room = state.rooms.find(r => r.id === id);
+      if (!room) return;
+
+      const action = btn.dataset.action;
+      if (action === 'delete') {
+        state.rooms = state.rooms.filter(r => r.id !== id);
+        showToast(`已移除 ${room.name}`);
+      } else if (action === 'set-unit') {
+        room.unitNo = room.unitNo === btn.dataset.val ? '' : btn.dataset.val;
+      } else if (action === 'toggle') {
+        const field = btn.dataset.field;
+        room[field] = !room[field];
+      } else if (action === 'set-ris') {
+        room.hasRIS = btn.dataset.val === 'true';
+      } else if (action === 'set-todo') {
+        room.todo = btn.dataset.val;
+      }
+      renderAll();
+    });
+
+    document.getElementById('rooms-list').addEventListener('input', e => {
+      const input = e.target.closest('input[data-action]');
+      if (!input) return;
+      const id = Number(input.dataset.id);
+      const room = state.rooms.find(r => r.id === id);
+      if (!room) return;
+
+      if (input.dataset.action === 'input-unit') {
+        room.unitNo = input.value.trim();
+        renderKPIs();
+        renderTodoQueues();
+        renderHandover();
+        saveState();
+      } else if (input.dataset.action === 'input-note') {
+        room.note = input.value;
+        renderTodoQueues();
+        renderHandover();
+        saveState();
+      }
+    });
+
+    // Advance To-Do Queue actions
+    document.getElementById('view-todo').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action="advance-todo"]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const next = btn.dataset.next;
+      const room = state.rooms.find(r => r.id === id);
+      if (!room) return;
+
+      if (next === 'shoot') {
+        room.hasMachine = true;
+        room.hasMon = true;
+        room.todo = 'shoot';
+        showToast(`${room.name} 已設為「已入機＋Mon，待照嘢」`);
+      } else if (next === 'remove') {
+        room.todo = 'remove';
+        showToast(`${room.name} 已轉為「要走機」`);
+      } else if (next === 'done-remove') {
+        room.hasMachine = false;
+        room.hasMon = false;
+        room.todo = 'none';
+        room.risLan = false;
+        room.risWorklist = false;
+        room.risSent = false;
+        room.noRisLabel = false;
+        room.noRisPrint = false;
+        showToast(`${room.name} 已走機歸位`);
+      }
+      renderAll();
+    });
+
+    // Filters
+    document.getElementById('filter-row').addEventListener('click', e => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      state.filter = chip.dataset.filter;
+      document.querySelectorAll('#filter-row .filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderRooms();
+    });
+
+    // Bottom Nav
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`view-${tab}`).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Shift selector
+    document.getElementById('shift-pills').addEventListener('click', e => {
+      const pill = e.target.closest('.shift-pill');
+      if (!pill) return;
+      state.shift = pill.dataset.shift;
+      renderHandover();
+      saveState();
+    });
+
+    // Copy handover
+    document.getElementById('btn-copy-handover').addEventListener('click', () => {
+      const text = buildHandoverText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('已複製交更摘要，可直接貼上 WhatsApp'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製交更摘要');
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Add Room Modal
+    const modalAdd = document.getElementById('modal-add');
+    const modalRisYes = document.getElementById('modal-ris-yes');
+    const modalRisNo = document.getElementById('modal-ris-no');
+
+    function setModalRis(val) {
+      state.modalHasRIS = val;
+      modalRisYes.classList.toggle('on', val);
+      modalRisNo.classList.toggle('on', !val);
+    }
+
+    modalRisYes.addEventListener('click', () => setModalRis(true));
+    modalRisNo.addEventListener('click', () => setModalRis(false));
+
+    document.getElementById('btn-open-add').addEventListener('click', () => {
+      const nextNum = state.rooms.length + 1;
+      document.getElementById('input-room-name').value = `OT ${nextNum}`;
+      document.getElementById('input-unit-num').value = '';
+      setModalRis(true);
+      modalAdd.classList.add('open');
+      setTimeout(() => document.getElementById('input-room-name').focus(), 50);
+    });
+
+    document.getElementById('btn-cancel-add').addEventListener('click', () => modalAdd.classList.remove('open'));
+    modalAdd.addEventListener('click', e => { if (e.target === modalAdd) modalAdd.classList.remove('open'); });
+
+    document.getElementById('btn-confirm-add').addEventListener('click', () => {
+      const name = document.getElementById('input-room-name').value.trim() || `OT ${state.rooms.length + 1}`;
+      const unitNo = document.getElementById('input-unit-num').value.trim();
+      state.rooms.unshift({
+        id: Date.now(),
+        name,
+        unitNo,
+        hasMachine: false,
+        hasMon: false,
+        hasRIS: state.modalHasRIS,
+        risLan: false,
+        risWorklist: false,
+        risSent: false,
+        noRisLabel: false,
+        noRisPrint: false,
+        todo: 'set',
+        note: ''
+      });
+      modalAdd.classList.remove('open');
+      state.filter = 'all';
+      document.querySelectorAll('#filter-row .filter-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+      renderAll();
+      showToast(`已新增 ${name}`);
+    });
+
+    // Reset & Sample Modals
+    const modalReset = document.getElementById('modal-reset');
+    document.getElementById('btn-open-reset').addEventListener('click', () => modalReset.classList.add('open'));
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => modalReset.classList.remove('open'));
+    modalReset.addEventListener('click', e => { if (e.target === modalReset) modalReset.classList.remove('open'); });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state.rooms = [];
+      modalReset.classList.remove('open');
+      renderAll();
+      showToast('已清空，可開始新一更');
+    });
+
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      state.rooms = getDefaultRooms();
+      renderAll();
+      showToast('已載入示範資料');
+    });
+
+    // Init
+    loadState();
+    renderAll();
+
+    // Register Service Worker for full offline PWA support on iOS Safari
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "OT 放射師交更 Board",
+  "short_name": "OT 交更",
+  "description": "放射師手術室交更看板：機＆Mon 同號配對、有／冇 RIS 追蹤、待辦清單與交更摘要",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
